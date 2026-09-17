@@ -16,6 +16,7 @@ class Date:
 		segment = split_segment(segment)
 
 		self.identifier = segment[0]
+		self.raw_date_time_qualifier = segment[1]
 		self.qualifier = segment[1]
 		self.date = segment[2]
 

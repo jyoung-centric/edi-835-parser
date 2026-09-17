@@ -19,6 +19,7 @@ class ProviderAdjustmentDetail:
 	def to_dict(self) -> Dict[str, Any]:
 		return {
 			"provider_adjustment_reason_code": str(self.reason_code),
+			"provider_adjustment_reason_code_raw": str(self.reason_code),
 			"provider_adjustment_identifier": str(self.reference_id),
 			"provider_adjustment_amount": str(self.amount),
 			"provider_adjustment_identifier_raw": str(self.adjustment_identifier),

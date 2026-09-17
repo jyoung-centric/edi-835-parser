@@ -20,7 +20,9 @@ class FinancialInformation:
 		segment = split_segment(segment)
 
 		self.identifier = segment[0]
+		self.raw_transaction_handling_code = segment[1]
 		self.amount_paid = segment[2]
+		self.raw_payment_method_code = segment[4]
 		self.payment_method = segment[4]
 		self.routing_number = segment[13]
 		self.transaction_date = segment[16]

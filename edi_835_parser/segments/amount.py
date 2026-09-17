@@ -16,6 +16,7 @@ class Amount:
 		segment = split_segment(segment)
 
 		self.identifier = segment[0]
+		self.raw_amount_qualifier_code = segment[1]
 		self.qualifier = segment[1]
 		self.amount = segment[2]
 

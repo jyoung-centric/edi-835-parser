@@ -17,6 +17,7 @@ class AdjustmentGroup:
 		"""Convert adjustment group to dictionary"""
 		return {
 			"claim_adjustment_reason_code": str(self.reason_code),
+			"claim_adjustment_reason_code_raw": str(self.reason_code),
 			"monetary_amount": str(self.amount),
 			"quantity": str(self.quantity)
 		}

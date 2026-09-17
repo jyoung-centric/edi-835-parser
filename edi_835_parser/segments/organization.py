@@ -14,8 +14,10 @@ class Organization:
 		segment = split_segment(segment)
 
 		self.identifier = segment[0]
+		self.raw_entity_identifier_code = segment[1]
 		self.type = segment[1]
 		self.name = segment[2]
+		self.raw_identification_code_qualifier = segment[3] if len(segment) >= 4 else ''
 		raw = segment[4] if len(segment) >= 5 else ''
 		if raw:
 			try:

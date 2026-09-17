@@ -18,13 +18,16 @@ class Entity:
 		segment = split_segment(segment)
 
 		self.identifier = get_element(segment, 0)
+		self.raw_entity_identifier_code = get_element(segment, 1)
 		self.entity = get_element(segment, 1)
+		self.raw_entity_type_qualifier = get_element(segment, 2)
 		self.type = get_element(segment, 2)
 		self.last_name = get_element(segment, 3)
 		self.first_name = get_element(segment, 4)
 		self.middle_name = get_element(segment, 5)
 		self.name_prefix = get_element(segment, 6)
 		self.name_suffix = get_element(segment, 7)
+		self.raw_identification_code_qualifier = get_element(segment, 8)
 		self.identification_code_qualifier = get_element(segment, 8)
 		self.identification_code = get_element(segment, 9)
 

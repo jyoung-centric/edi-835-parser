@@ -16,10 +16,12 @@ class ClaimLoopJsonMixin(JsonMixin):
             "CLP": {
                 "patient_control_number": str(self.claim.marker),
                 "claim_status_code": str(self.claim.status),
+                "claim_status_code_raw": str(self.claim.raw_claim_status_code),
                 "total_claim_charge_amount": str(self.claim.charge_amount),
                 "total_claim_payment_amount": str(self.claim.paid_amount),
                 "patient_responsibility_amount": "",
                 "claim_filing_indicator_code": str(self.claim.claim_type),
+                "claim_filing_indicator_code_raw": str(self.claim.raw_claim_filing_indicator_code),
                 "payer_claim_control_number": str(self.claim.icn),
                 "facility_type_code": "",
                 "claim_frequency_code": "",
@@ -42,13 +44,16 @@ class ClaimLoopJsonMixin(JsonMixin):
         for entity in self.entities:
             nm1_data.append({
                 "entity_identifier_code": str(entity.entity),
+                "entity_identifier_code_raw": str(entity.raw_entity_identifier_code or ""),
                 "entity_type_qualifier": str(entity.type),
+                "entity_type_qualifier_raw": str(entity.raw_entity_type_qualifier or ""),
                 "last_name": entity.last_name or "",
                 "first_name": entity.first_name or "",
                 "middle_name": entity.middle_name or "",
                 "name_prefix": entity.name_prefix or "",
                 "name_suffix": entity.name_suffix or "",
                 "identification_code_qualifier": str(entity.identification_code_qualifier) if entity.identification_code_qualifier else "",
+                "identification_code_qualifier_raw": str(entity.raw_identification_code_qualifier or ""),
                 "identification_code": str(entity.identification_code) if entity.identification_code else "",
                 "entity_relationship_code": "",
                 "entity_identifier_code_2": "",
@@ -63,6 +68,7 @@ class ClaimLoopJsonMixin(JsonMixin):
             for date_obj in self.dates:
                 dtm_data.append({
                     "date_time_qualifier": str(date_obj.qualifier),
+                    "date_time_qualifier_raw": str(date_obj.raw_date_time_qualifier or ""),
                     "date": date_obj.date.strftime('%Y%m%d') if hasattr(date_obj.date, 'strftime') else str(date_obj.date),
                     "time": "",
                     "time_code": "",
@@ -78,6 +84,7 @@ class ClaimLoopJsonMixin(JsonMixin):
             for amount in self.amounts:
                 amt_data.append({
                     "amount_qualifier_code": str(amount.qualifier.code),
+                    "amount_qualifier_code_raw": str(amount.raw_amount_qualifier_code or ""),
                     "monetary_amount": str(amount.amount),
                     "credit_debit_flag_code": amount.credit_debit_flag_code
                 })
@@ -95,6 +102,7 @@ class ClaimLoopJsonMixin(JsonMixin):
 
                 cas_entry = {
                     "claim_adjustment_group_code": str(group_code),
+                    "claim_adjustment_group_code_raw": str(group_code),
                     "adjustments": []
                 }
                 # Add all adjustment groups
@@ -111,6 +119,8 @@ class ServiceLoopJsonMixin(JsonMixin):
         return {
             "SVC": {
                 "service_type_code": str(self.service.code),
+                "service_type_code_raw": str(self.service.code),
+                "service_qualifier_raw": str(self.service.qualifier),
                 "service_modifiers": list(self.service.modifiers),
                 "charge_amount": str(self.service.charge_amount),
                 "payment_amount": str(self.service.paid_amount),
@@ -132,6 +142,7 @@ class ServiceLoopJsonMixin(JsonMixin):
             for date_obj in self.dates:
                 dtm_data.append({
                     "date_time_qualifier": str(date_obj.qualifier),
+                    "date_time_qualifier_raw": str(date_obj.raw_date_time_qualifier or ""),
                     "date": date_obj.date.strftime('%Y%m%d') if hasattr(date_obj.date, 'strftime') else str(date_obj.date),
                     "time": "",
                     "time_code": "",
@@ -146,6 +157,7 @@ class ServiceLoopJsonMixin(JsonMixin):
         if self.allowed_amount:
             amt_data.append({
                 "amount_qualifier_code": "B6",
+                "amount_qualifier_code_raw": str(self.amount.raw_amount_qualifier_code or ""),
                 "monetary_amount": str(self.allowed_amount),
                 "credit_debit_flag_code": ""
             })
@@ -163,6 +175,7 @@ class ServiceLoopJsonMixin(JsonMixin):
 
                 cas_entry = {
                     "claim_adjustment_group_code": str(group_code),
+                    "claim_adjustment_group_code_raw": str(group_code),
                     "adjustments": []
                 }
                 # Add all adjustment groups
@@ -179,8 +192,10 @@ class OrganizationLoopJsonMixin(JsonMixin):
         return {
             "N1": {
                 "entity_identifier_code": self._get_entity_identifier(),
+                "entity_identifier_code_raw": str(self.organization.raw_entity_identifier_code or ""),
                 "name": self.organization.name,
                 "identification_code_qualifier": "",
+                "identification_code_qualifier_raw": str(self.organization.raw_identification_code_qualifier or ""),
                 "identification_code": str(self.organization.identification_code) if self.organization.identification_code else ""
             },
             "N3": {
@@ -213,9 +228,11 @@ class FinancialInformationJsonMixin(JsonMixin):
     def to_dict(self) -> Dict[str, Any]:
         return {
             "transaction_handling_code": str(self.identifier),
+            "transaction_handling_code_raw": str(self.raw_transaction_handling_code or ""),
             "monetary_amount": str(self.amount_paid),
             "credit_debit_flag": "C",
             "payment_method_code": str(self.payment_method),
+            "payment_method_code_raw": str(self.raw_payment_method_code or ""),
             "payment_format_code": "",
             "dfi_id_number_qualifier": "",
             "dfi_identification_number": str(self.routing_number),
@@ -236,6 +253,7 @@ class TraceJsonMixin(JsonMixin):
     def to_dict(self) -> Dict[str, Any]:
         return {
             "trace_type_code": str(self.trace_type),
+            "trace_type_code_raw": str(self.trace_type),
             "reference_identification": str(self.trace_number),
             "originating_company_identifier": str(self.entity_identifier) if self.entity_identifier else "",
             "originating_company_supplemental_code": ""

@@ -21,10 +21,34 @@ def test_claim_json_emits_all_nm1_entities_in_source_order(tmp_path):
     assert [entity["entity_identifier_code"] for entity in claim_json["NM1"]] == [
         "rendering provider",
         "insured",
-        "IL",
+        "member",
         "PR",
         "patient",
         "TT",
+    ]
+    assert [entity["entity_identifier_code_raw"] for entity in claim_json["NM1"]] == [
+        "82",
+        "74",
+        "IL",
+        "PR",
+        "QC",
+        "TT",
+    ]
+    assert [entity["entity_type_qualifier_raw"] for entity in claim_json["NM1"]] == [
+        "1",
+        "1",
+        "1",
+        "2",
+        "1",
+        "2",
+    ]
+    assert [entity["identification_code_qualifier_raw"] for entity in claim_json["NM1"]] == [
+        "XX",
+        "MI",
+        "MI",
+        "PI",
+        "MI",
+        "PI",
     ]
     assert [entity["identification_code"] for entity in claim_json["NM1"]] == [
         "1000000001",

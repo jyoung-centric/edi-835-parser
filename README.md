@@ -195,6 +195,16 @@ EDI 835 sample files are in `tests/test_edi_835_files/`:
 
 ## JSON Output Format
 
+### Raw X12 codes
+
+JSON fields that expose a mapped, human-readable X12 code retain their existing
+value and include an additive `*_raw` sibling containing the source element
+exactly as received. For example, an NM1 `QC` entity remains
+`"entity_identifier_code": "patient"` and also includes
+`"entity_identifier_code_raw": "QC"`. Consumers can continue using the
+existing fields unchanged, or migrate to the raw fields when code-level
+processing is required.
+
 ```json
 {
   "interchange": {

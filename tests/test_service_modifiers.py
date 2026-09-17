@@ -29,6 +29,8 @@ def test_service_json_includes_modifiers():
     svc_json = ServiceLoop(service=service).to_dict()["SVC"]
 
     assert svc_json["service_type_code"] == "J0696"
+    assert svc_json["service_type_code_raw"] == "J0696"
+    assert svc_json["service_qualifier_raw"] == "HC"
     assert svc_json["service_modifiers"] == ["JW"]
 
 

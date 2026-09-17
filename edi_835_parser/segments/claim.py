@@ -20,9 +20,15 @@ class Claim:
 
 		self.identifier = segment[0]
 		self.marker = segment[1]
+		# Keep the source element as well as the parsed value.  ``status`` is
+		# intentionally still the friendly Status object for object API
+		# compatibility; JSON serializers use this raw value for the additive
+		# ``*_raw`` fields.
+		self.raw_claim_status_code = segment[2]
 		self.status = segment[2]
 		self.charge_amount = segment[3]
 		self.paid_amount = segment[4]
+		self.raw_claim_filing_indicator_code = segment[6]
 		self.claim_type = segment[6]
 		self.icn = segment[7]
 
