@@ -18,6 +18,7 @@ def apply_json_mixins():
     ClaimLoop.to_dict = ClaimLoopJsonMixin.to_dict
     ClaimLoop._get_nm1_data = ClaimLoopJsonMixin._get_nm1_data
     ClaimLoop._get_claim_dtm_data = ClaimLoopJsonMixin._get_claim_dtm_data
+    ClaimLoop._get_claim_amt_data = ClaimLoopJsonMixin._get_claim_amt_data
     ClaimLoop._get_claim_cas_data = ClaimLoopJsonMixin._get_claim_cas_data
 
     ServiceLoop.to_dict = ServiceLoopJsonMixin.to_dict

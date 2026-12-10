@@ -18,7 +18,8 @@ class Amount:
 		self.identifier = segment[0]
 		self.raw_amount_qualifier_code = segment[1]
 		self.qualifier = segment[1]
-		self.amount = segment[2]
+		self.raw_monetary_amount = segment[2]
+		self.amount = self.raw_monetary_amount
 
 	def __repr__(self):
 		return '\n'.join(str(item) for item in self.__dict__.items())

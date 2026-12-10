@@ -34,11 +34,23 @@ class Claim:
 		self.services = services if services else []
 		self.references = references if references else []
 		self.dates = dates if dates else []
-		self.amount = amount
+		self.amounts: List[AmountSegment] = [amount] if amount is not None else []
 		self.adjustments = adjustments if adjustments else []
 
 	def __repr__(self):
 		return '\n'.join(str(item) for item in self.__dict__.items())
+
+	@property
+	def amount(self) -> Optional[AmountSegment]:
+		"""Return the last claim-level amount for callers using the single-amount API."""
+		return self.amounts[-1] if self.amounts else None
+
+	@amount.setter
+	def amount(self, amount: Optional[AmountSegment]):
+		if amount is None:
+			self.amounts.clear()
+		else:
+			self.amounts[-1:] = [amount]
 
 	@property
 	def rendering_provider(self) -> Optional[EntitySegment]:
@@ -104,8 +116,7 @@ class Claim:
 					segment = None
 
 				elif identifier == AmountSegment.identification:
-					amount = AmountSegment(segment)
-					claim.amount = amount
+					claim.amounts.append(AmountSegment(segment))
 					segment = None
 
 				elif identifier == ServiceAdjustmentSegment.identification:

@@ -33,7 +33,7 @@ class ClaimLoopJsonMixin(JsonMixin):
             "CAS": self._get_claim_cas_data(),
             "NM1": self._get_nm1_data(),
             "DTM": self._get_claim_dtm_data(),
-            "AMT": [],
+            "AMT": self._get_claim_amt_data(),
             "REF": [],
             "SVC_loop": [svc.to_dict() for svc in self.services if hasattr(svc, 'to_dict')]
         }
@@ -78,17 +78,16 @@ class ClaimLoopJsonMixin(JsonMixin):
         return dtm_data
 
     def _get_claim_amt_data(self) -> List[Dict[str, Any]]:
-        """Extract AMT (Amount) data for the claim"""
-        amt_data = []
-        if self.amounts:
-            for amount in self.amounts:
-                amt_data.append({
-                    "amount_qualifier_code": str(amount.qualifier.code),
-                    "amount_qualifier_code_raw": str(amount.raw_amount_qualifier_code or ""),
-                    "monetary_amount": str(amount.amount),
-                    "credit_debit_flag_code": amount.credit_debit_flag_code
-                })
-        return amt_data
+        """Serialize claim supplemental amounts in file order."""
+        return [
+            {
+                "amount_qualifier_code": amount.qualifier,
+                "amount_qualifier_code_raw": amount.raw_amount_qualifier_code,
+                "monetary_amount": amount.raw_monetary_amount,
+                "credit_debit_flag_code": "",
+            }
+            for amount in self.amounts
+        ]
 
     def _get_claim_cas_data(self) -> List[Dict[str, Any]]:
         """Extract CAS (Claim Adjustment) data for the claim"""
